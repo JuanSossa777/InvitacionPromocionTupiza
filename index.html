@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Graduación | U.E. Tupiza "A" - Promoción 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+
+  <!-- Partículas doradas de fondo -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Sobre de apertura animado -->
+  <div id="envelope-overlay">
+    <div class="envelope-card">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <p class="envelope-subtitle">Unidad Educativa</p>
+      <h1 class="envelope-title">Tupiza "A"</h1>
+      <p class="envelope-promo">Promoción 2026</p>
+      <p class="envelope-teacher">"Lic. Lourdes Vargas Yañez"</p>
+
+      <button type="button" id="btn-open-invitation" class="wax-seal-btn">
+        ABRIR INVITACIÓN
+      </button>
+    </div>
+  </div>
+
+  <!-- Barra de navegación con menú hamburguesa -->
+  <header class="nav-header">
+    <button
+      type="button"
+      id="hamburger-btn"
+      class="hamburger-btn"
+      aria-label="Abrir o cerrar menú de navegación"
+      aria-controls="nav-links"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="nav-links" class="nav-links" aria-label="Navegación principal">
+      <a href="#portada">Portada</a>
+      <a href="#invitacion">Invitación</a>
+      <a href="#sexto-a">Sexto "A"</a>
+      <a href="#sexto-b">Sexto "B"</a>
+      <a href="#agradecimientos">Agradecimientos</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: PORTADA INSTITUCIONAL -->
+    <section id="portada" class="symmetrical-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="section-header">
+        <span class="section-tag">Estudio • Trabajo • Fraternidad</span>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="restored-photo-box" data-target="canvas-portada" data-fallback="imagenes/portada.jpg">
+        <canvas id="canvas-portada"></canvas>
+        <span class="hd-badge">• Clic para ampliar</span>
+      </div>
+
+      <div class="gold-ribbon"></div>
+
+      <div class="promo-footer-box">
+        <h3 class="promo-year">Promoción 2026</h3>
+        <p class="promo-advisor">"Lic. Lourdes Vargas Yañez"</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: INVITACIÓN PRINCIPAL -->
+    <section id="invitacion" class="symmetrical-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="section-header">
+        <span class="section-tag">Acto de Clausura y Graduación</span>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="restored-photo-box" data-target="canvas-invitacion" data-fallback="imagenes/Invitacion.jpg">
+        <canvas id="canvas-invitacion"></canvas>
+        <span class="hd-badge">• Clic para ampliar</span>
+      </div>
+
+      <!-- Tarjeta personalizable para el invitado -->
+      <div class="guest-box">
+        <p class="guest-dedication-label">Invitación especial para:</p>
+        <p id="guest-display-name" class="guest-display-name">Familia / Invitado Especial</p>
+
+        <!-- Panel exclusivo para el organizador (oculto para invitados) -->
+        <div id="admin-guest-panel" class="admin-guest-panel" hidden>
+          <label for="guest-name-input">
+            Señor(es): <span class="guest-hint">(Panel del organizador: escribe o elige de la lista rápida)</span>
+          </label>
+          <div class="guest-input-row">
+            <input type="text" id="guest-name-input" class="guest-input" placeholder="Familia / Invitado Especial" />
+            <button type="button" id="btn-copy-link" class="share-btn">Copiar enlace personalizado</button>
+            <button type="button" id="btn-open-guest-link" class="share-btn">Abrir en navegador</button>
+          </div>
+
+          <div class="quick-guests-row">
+            <label for="quick-guest-select" class="quick-guests-label">Lista rápida:</label>
+            <select id="quick-guest-select" class="quick-guest-select">
+              <option value="">-- Seleccionar invitado --</option>
+            </select>
+            <button type="button" id="btn-copy-quick-link" class="share-btn">Copiar de lista</button>
+          </div>
+
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </div>
+
+        <p class="guest-presente">Presente.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: SEXTO "A" -->
+    <section id="sexto-a" class="symmetrical-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="section-header">
+        <span class="section-tag">Promoción 2026</span>
+        <h2 class="section-title">Sexto "A"</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="course-dual-grid">
+        <div>
+          <div class="restored-photo-box" data-target="canvas-6a-grupal" data-fallback="imagenes/conjuntosextoA.jpeg">
+            <canvas id="canvas-6a-grupal"></canvas>
+            <span class="hd-badge">• Clic para ampliar</span>
+          </div>
+          <p class="photo-caption">Fotografía Oficial de Curso — Sexto "A"</p>
+        </div>
+
+        <div>
+          <div class="restored-photo-box" data-target="canvas-6a-mosaico" data-fallback="imagenes/sextoA.jpeg">
+            <canvas id="canvas-6a-mosaico"></canvas>
+            <span class="hd-badge">• Clic para ampliar</span>
+          </div>
+          <p class="photo-caption">Cuadro de Egresados y Asesores — Sexto "A"</p>
+        </div>
+      </div>
+
+      <div class="advisors-bar">
+        <div class="advisor-chip">Asesora: PROF. SILVIA EUGENIA ROMERO MIRANDA</div>
+        <div class="advisor-chip">Asesor: PROF. RUBÉN NINA RIVERA</div>
+      </div>
+
+      <div class="roster-controls">
+        <h3 class="roster-heading">Nómina de Egresados (25)</h3>
+        <input type="text" class="roster-search" data-grid="grid-6a" placeholder="Buscar estudiante de Sexto A..." />
+      </div>
+
+      <div id="grid-6a" class="students-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 4: SEXTO "B" -->
+    <section id="sexto-b" class="symmetrical-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="section-header">
+        <span class="section-tag">Promoción 2026</span>
+        <h2 class="section-title">Sexto "B"</h2>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="course-dual-grid">
+        <div>
+          <div class="restored-photo-box" data-target="canvas-6b-grupal" data-fallback="imagenes/conjuntosextoB.jpeg">
+            <canvas id="canvas-6b-grupal"></canvas>
+            <span class="hd-badge">• Clic para ampliar</span>
+          </div>
+          <p class="photo-caption">Fotografía Oficial de Curso — Sexto "B"</p>
+        </div>
+
+        <div>
+          <div class="restored-photo-box" data-target="canvas-6b-mosaico" data-fallback="imagenes/sextoB.jpeg">
+            <canvas id="canvas-6b-mosaico"></canvas>
+            <span class="hd-badge">• Clic para ampliar</span>
+          </div>
+          <p class="photo-caption">Cuadro de Egresados y Asesores — Sexto "B"</p>
+        </div>
+      </div>
+
+      <div class="advisors-bar">
+        <div class="advisor-chip">Asesora: PROF. KARINA ARACELI AVENDAÑO SOTAR</div>
+        <div class="advisor-chip">Asesor: PROF. ABEL CESAR ALFARO COLQUE</div>
+      </div>
+
+      <div class="roster-controls">
+        <h3 class="roster-heading">Nómina de Egresados (27)</h3>
+        <input type="text" class="roster-search" data-grid="grid-6b" placeholder="Buscar estudiante de Sexto B..." />
+      </div>
+
+      <div id="grid-6b" class="students-grid"></div>
+    </section>
+
+    <!-- SECCIÓN 5 (AL FINAL): AGRADECIMIENTOS -->
+    <section id="agradecimientos" class="symmetrical-frame">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+
+      <div class="section-header">
+        <span class="section-tag">Con infinita gratitud</span>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="restored-photo-box" data-target="canvas-agradecimientos" data-fallback="imagenes/Agradecimientos.jpg">
+        <canvas id="canvas-agradecimientos"></canvas>
+        <span class="hd-badge">• Clic para ampliar</span>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Unidad Educativa Tupiza "A"</strong> — Promoción 2026 "Lic. Lourdes Vargas Yañez"</p>
+    <p class="footer-location">Tupiza, Potosí - Bolivia</p>
+  </footer>
+
+  <!-- Lightbox para vista ampliada -->
+  <div id="lightbox">
+    <img id="lightbox-img" src="" alt="Vista ampliada" />
+  </div>
+
+  <!-- Respaldo directo para abrir el sobre, controlar el menú hamburguesa y abrir el enlace del invitado -->
+  <script>
+    (function () {
+      function initUIControls() {
+        var btn = document.getElementById("btn-open-invitation");
+        var overlay = document.getElementById("envelope-overlay");
+        if (btn && overlay && !btn.dataset.bound) {
+          btn.dataset.bound = "1";
+          btn.addEventListener("click", function () {
+            overlay.classList.add("opened");
+          });
+        }
+
+        var burgerBtn = document.getElementById("hamburger-btn");
+        var navLinks = document.getElementById("nav-links");
+        if (burgerBtn && navLinks && !burgerBtn.dataset.bound) {
+          burgerBtn.dataset.bound = "1";
+
+          function setMenuState(isOpen) {
+            navLinks.classList.toggle("open", isOpen);
+            burgerBtn.setAttribute("aria-expanded", String(isOpen));
+          }
+
+          burgerBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var expanded = burgerBtn.getAttribute("aria-expanded") === "true";
+            setMenuState(!expanded);
+          });
+
+          navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+              setMenuState(false);
+            });
+          });
+
+          document.addEventListener("click", function (e) {
+            if (!navLinks.contains(e.target) && !burgerBtn.contains(e.target)) {
+              setMenuState(false);
+            }
+          });
+        }
+
+        var openGuestBtn = document.getElementById("btn-open-guest-link");
+        var guestInput = document.getElementById("guest-name-input");
+        if (openGuestBtn && !openGuestBtn.dataset.bound) {
+          openGuestBtn.dataset.bound = "1";
+          openGuestBtn.addEventListener("click", function () {
+            var rawName = guestInput ? guestInput.value.trim() : "";
+            var targetUrl = new URL(window.location.href);
+            if (rawName) {
+              targetUrl.searchParams.set("invitado", rawName);
+            } else {
+              targetUrl.searchParams.delete("invitado");
+            }
+            window.open(targetUrl.toString(), "_blank", "noopener,noreferrer");
+          });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initUIControls);
+      } else {
+        initUIControls();
+      }
+    })();
+  </script>
+
+  <script src="app.js"></script>
+</body>
+</html> 
