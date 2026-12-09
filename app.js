@@ -411,10 +411,16 @@
   }
 
   // 8. Animaciones al hacer scroll (con respaldo para navegadores antiguos)
+  function revealAllFrames() {
+    document.querySelectorAll(".symmetrical-frame").forEach(el => {
+      el.classList.add("visible");
+    });
+  }
+
   function initScrollReveal() {
     const frames = document.querySelectorAll(".symmetrical-frame");
     if (!("IntersectionObserver" in window)) {
-      frames.forEach(el => el.classList.add("visible"));
+      revealAllFrames();
       return;
     }
 
@@ -426,7 +432,7 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     frames.forEach(el => observer.observe(el));
@@ -444,14 +450,22 @@
     initParticles();
     initScrollReveal();
 
-    // Botón abrir invitación
+    // Botón abrir invitación: abre el sobre y asegura que todas las secciones sean visibles
     const btnOpen = document.getElementById("btn-open-invitation");
     const overlay = document.getElementById("envelope-overlay");
     if (btnOpen && overlay) {
       btnOpen.addEventListener("click", () => {
         overlay.classList.add("opened");
+        revealAllFrames();
       });
     }
+
+    // Mostrar sección destino al hacer clic en enlaces de navegación
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", () => {
+        revealAllFrames();
+      });
+    });
 
     // Actualización en vivo del nombre del invitado
     const guestInput = document.getElementById("guest-name-input");
