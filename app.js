@@ -1,5 +1,3 @@
-const { useSyncExternalStore } = require("react");
-
 (function () {
   "use strict";
 
@@ -447,14 +445,12 @@ const { useSyncExternalStore } = require("react");
     initScrollReveal();
 
     // Botón abrir invitación
-    const parametros = new URLSearchParams(window.location.search);
-    const nombre = parametros.get("invitado");
-    
-    if (nombre) {
-      const elementoNombre = document.getElementById("nombre-invitado");
-      if (elementoNombre) {
-        elementoNombre.textContent = nombre;
-      }
+    const btnOpen = document.getElementById("btn-open-invitation");
+    const overlay = document.getElementById("envelope-overlay");
+    if (btnOpen && overlay) {
+      btnOpen.addEventListener("click", () => {
+        overlay.classList.add("opened");
+      });
     }
 
     // Actualización en vivo del nombre del invitado
